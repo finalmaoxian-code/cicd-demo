@@ -7,12 +7,9 @@ var app = builder.Build();
 app.MapGet("/", () => new
 {
     Message = "CI/CD Demo",
-    Version = "1.0.0"
+    Version = "2.0.0"
 });
 
-app.MapGet("/health", () =>
-{
-    return Results.StatusCode(503);
-});
+app.MapHealthChecks("/health");
 
 app.Run();
