@@ -10,6 +10,9 @@ app.MapGet("/", () => new
     Version = "1.0.0"
 });
 
-app.MapHealthChecks("/health");
+app.MapGet("/health", () =>
+{
+    return Results.StatusCode(503);
+});
 
 app.Run();
