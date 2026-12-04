@@ -7,10 +7,16 @@ var app = builder.Build();
 app.MapGet("/", () => new
 {
     Message = "CI/CD Demo",
-    Version = "4.0.0",
-    Slot = Environment.GetEnvironmentVariable("DEPLOYMENT_SLOT") ?? "default"
+    Version = "6.0.0-Broken",
+
+    Slot = Environment.GetEnvironmentVariable(
+        "DEPLOYMENT_SLOT") ?? "default"
 });
 
-app.MapHealthChecks("/health");
+// 故意制造健康检查失败
+app.MapGet("/health", () =>
+{
+    return Results.StatusCode(503);
+});
 
 app.Run();
